@@ -1,0 +1,20 @@
+﻿@model Top10Movies.Models.Movie
+
+@{
+    ViewData["Title"] = "Информация о фильме";
+}
+
+<h1>@Model.Title (@Model.Year)</h1>
+
+@if (!string.IsNullOrEmpty(Model.PosterFileName))
+{
+    <img src="~/posters/@Model.PosterFileName" alt="@Model.Title" style="width:200px; height:300px; object-fit:cover; border-radius:8px; float:left; margin-right:20px;" />
+}
+
+<div>
+    <p><strong>Режиссер:</strong> @Model.Director</p>
+    <p><strong>Жанр:</strong> @Model.Genre</p>
+    <p><strong>Описание:</strong> @Model.Description</p>
+</div>
+
+<a href="/Movies" class="btn btn-secondary mt-3">Назад к списку</a>

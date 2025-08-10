@@ -1,0 +1,34 @@
+﻿@model IEnumerable<Top10Movies.Models.Movie>
+
+@{
+    ViewData["Title"] = "Список фильмов";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<a class="btn btn-success mb-3" href="/Movies/Create">Добавить фильм</a>
+
+<div>
+    @foreach (var movie in Model)
+    {
+        <div class="movie-card mb-4 p-3 border rounded d-flex align-items-center gap-3">
+            @if (!string.IsNullOrEmpty(movie.PosterFileName))
+            {
+                <img src="~/posters/@movie.PosterFileName" alt="@movie.Title" style="width:150px; height:220px; object-fit:cover; border-radius:8px;" />
+            }
+            else
+            {
+                <div style="width:150px; height:220px; background:#ccc; border-radius:8px; display:flex; align-items:center; justify-content:center;">Нет постера</div>
+            }
+            <div>
+                <h3>@movie.Title (@movie.Year)</h3>
+                <p><strong>Режиссер:</strong> @movie.Director</p>
+                <p><strong>Жанр:</strong> @movie.Genre</p>
+                <p>@movie.Description</p>
+                <a class="btn btn-primary btn-sm" href="/Movies/Details/@movie.Id">Подробнее</a>
+                <a class="btn btn-warning btn-sm" href="/Movies/Edit/@movie.Id">Редактировать</a>
+                <a class="btn btn-danger btn-sm" href="/Movies/Delete/@movie.Id">Удалить</a>
+            </div>
+        </div>
+    }
+</div>
